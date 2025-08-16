@@ -1,0 +1,28 @@
+pkgname=td
+pkgver=1.8.0
+pkgrel=1
+pkgdesc='Cross-platform library for building Telegram clients'
+arch=('x86_64')
+url='https://core.telegram.org/tdlib'
+license=('BSL')  # Boost Software License 1.0
+depends=('readline')
+makedepends=('cmake' 'gcc' 'make' 'gperf')
+source=("https://github.com/tdlib/td/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('30d560205fe82fb811cd57a8fcbc7ac853a5b6195e9cb9e6ff142f5e2d8be217')
+
+options=('!debug')
+
+build() {
+  cd "$srcdir/td-${pkgver}"
+
+  cmake . -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="${pkgdir}/usr" \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+  cmake --build build -j16
+}
+
+package() {
+  cd "$srcdir/td-${pkgver}/build"
+  cmake --build . --target install
+}

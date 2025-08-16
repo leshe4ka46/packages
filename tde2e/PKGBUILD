@@ -1,0 +1,18 @@
+pkgname=tde2e
+pkgver=1.8.49
+pkgrel=1
+pkgdesc='Cross-platform library for building Telegram clients'
+arch=('x86_64')
+url='https://core.telegram.org/tdlib'
+license=('BSL') 
+depends=('readline')
+makedepends=('cmake' 'gcc' 'make' 'gperf')
+source=("https://pkg.freebsd.org/FreeBSD:15:amd64/latest/All/tde2e-${pkgver}.pkg")
+sha256sums=('f870ac472c31dd9b9344852166eb4bd6547eec733f11ed7d143d82166569128d')
+
+options=('!debug')
+
+package() {
+  cd "$srcdir"
+  cp -r usr "$pkgdir/"
+}
